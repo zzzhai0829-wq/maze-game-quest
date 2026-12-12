@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Labyrinth — an ember-map maze quest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <header id="topbar">
+    <div id="brand">
+      <span id="brand-mark" aria-hidden="true"></span>
+      <div>
+        <h1>Lantern Labyrinth</h1>
+        <p id="level-line">Hall 1 of 8 · The Ember Gate</p>
+      </div>
+    </div>
+    <div id="hud" role="status" aria-label="Run status">
+      <div class="chip"><span class="chip-label">Time</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="chip"><span class="chip-label">Steps</span><strong id="hud-steps">0</strong></div>
+      <div class="chip"><span class="chip-label">Keys</span><strong id="hud-keys">0 / 1</strong></div>
+      <div class="chip"><span class="chip-label">Hearts</span><strong id="hud-hearts">♥♥♥</strong></div>
+      <div class="chip"><span class="chip-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="chip" id="dash-chip"><span class="chip-label">Ember Dash</span><strong id="hud-dash">ready</strong></div>
+    </div>
+    <div id="top-actions">
+      <button id="btn-hint" type="button" title="Compass hint (C)">Compass −50</button>
+      <button id="btn-sound" type="button" title="Sound (M)">Sound on</button>
+      <button id="btn-pause" type="button" title="Pause (P)">Pause</button>
+      <button id="btn-menu" type="button" title="Hall menu">Halls</button>
+    </div>
+  </header>
+
+  <section id="stage">
+    <div id="board-wrap">
+      <canvas id="board" width="880" height="600" aria-label="Maze board"></canvas>
+      <div id="overlay" hidden>
+        <div id="overlay-card">
+          <p id="overlay-kicker">Lantern Labyrinth</p>
+          <h2 id="overlay-title">Carry the light out</h2>
+          <div id="overlay-body"></div>
+          <div id="overlay-actions"></div>
+        </div>
+      </div>
+      <div id="dpad" aria-label="Touch controls">
+        <button data-dir="north" type="button" aria-label="Move north">▲</button>
+        <button data-dir="west" type="button" aria-label="Move west">◀</button>
+        <button data-dir="dash" type="button" aria-label="Ember dash">✦</button>
+        <button data-dir="east" type="button" aria-label="Move east">▶</button>
+        <button data-dir="south" type="button" aria-label="Move south">▼</button>
+      </div>
+    </div>
+
+    <aside id="side">
+      <section class="panel" id="map-panel">
+        <div class="panel-head">
+          <h3>Ember Map</h3>
+          <span id="charted">0% charted</span>
+        </div>
+        <canvas id="minimap" width="264" height="204" aria-label="Ember map minimap"></canvas>
+        <p class="panel-note">The map inks itself as you walk. Gold is you, the beacon is the door.</p>
+      </section>
+      <section class="panel" id="quest-panel">
+        <h3>The quest</h3>
+        <ul id="quest-list">
+          <li id="quest-keys">Find the brass key</li>
+          <li id="quest-shrine">Light a shrine for a shield</li>
+          <li id="quest-exit">Reach the glowing door</li>
+        </ul>
+        <p class="panel-note" id="best-line">Best: —</p>
+      </section>
+      <section class="panel" id="help-panel">
+        <h3>How to play</h3>
+        <ul class="help-list">
+          <li><kbd>WASD</kbd> / <kbd>←↑↓→</kbd> walk, or click a cell to path there</li>
+          <li><kbd>Space</kbd> Ember Dash — burst two cells, briefly untouchable</li>
+          <li><kbd>C</kbd> compass hint (−50) · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>M</kbd> sound</li>
+          <li>Sentries cost a heart and 10 seconds. Twin portals swap places.</li>
+          <li>Swipe or use the pad on touch screens.</li>
+        </ul>
+      </section>
+    </aside>
+  </section>
+
+  <footer id="footline">
+    <span>Eight halls, one lantern. Every maze is grown from a seed — the same hall is the same maze for every keeper.</span>
+    <span id="seed-line"></span>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
